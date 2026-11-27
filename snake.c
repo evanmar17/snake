@@ -15,7 +15,21 @@ int score, gameOver, won;
 int onSnake(int x, int y) {
     for(int i = 0; i < length; i++){
         if(snakeX[i]== x && snakeY[i]==y)
-        retutn 1;
+        return 1;
     }
     return 0;
 }
+
+
+//Random apple gen
+void appleGen(void){
+    appleX = rand() % SIZE; //Picks random column
+    appleY = rand() % SIZE; //Picks random row
+
+while (onSnake(appleX, appleY) == 1){
+appleX = rand() % SIZE; //Trys rand column 
+appleY = rand() % SIZE; //Trys rand row
+ }
+
+}
+
