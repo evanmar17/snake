@@ -33,3 +33,24 @@ appleY = rand() % SIZE; //Trys rand row
 
 }
 
+//Game general setup for movement
+#define LEFT 0 
+#define RIGHT 1
+#define UP 2
+#define DOWN 3
+
+void gameSetup(void){ //Creating start points for game
+    length = 3; //start length = 3
+    direction = RIGHT; //direction starts at right
+    score = 0; //score starts at 0
+    gameOver = 0; 
+    won = 0;
+
+for (int i = 0; i < length; i++){
+snakeX[i] = SIZE / 2 -i;
+snakeY[i] = SIZE / 2;
+}
+appleGen();
+
+
+}
