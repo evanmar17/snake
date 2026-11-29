@@ -46,11 +46,51 @@ void gameSetup(void){ //Creating start points for game
     gameOver = 0; 
     won = 0;
 
-for (int i = 0; i < length; i++){
-snakeX[i] = SIZE / 2 -i;
-snakeY[i] = SIZE / 2;
+for (int i = 0; i < length; i++){ //For loop for the body of snake
+snakeX[i] = SIZE / 2 - i; //Segment gets placed on left
+snakeY[i] = SIZE / 2; //All segments are together
 }
-appleGen();
+appleGen(); //Apple gets placed after snake gets initialized 
 
 
 }
+
+//Adding the border
+void Board(void){
+    clear();
+
+
+//Creating the boarder
+for (int i = 0; i < SIZE + 2; i++){
+    move(0 , i); //Moves mouse along top border
+    addch('-'); //Adds - to top row for top border
+    
+    move(SIZE + 1, i); //Moves mouse along bottom border
+    addch('-'); //Adds - to create bottom border
+
+    move(i, 0); //Moves mouse on left side border
+    addch('|'); //Creates left border with |
+    
+    move(i, SIZE + 1); //Moves mouse on right side border
+    addch('|'); //Creates right border with |
+
+
+
+move(snakeY[0] + 1, snakeX[0] + 1);
+addch('O');
+
+for (int i = 1; i < length; i++){
+move(snakeY[i] + 1, snakeX[i] + 1);
+addch('o'); //Creates body segment
+
+
+move(appleY + 1, appleX + 1); //Moves mouse to apple
+addch('*'); //Creates apple character *
+}
+
+refresh();
+
+}
+
+
+
