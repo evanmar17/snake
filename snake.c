@@ -62,35 +62,53 @@ void Board(void){
 
 //Creating the boarder
 for (int i = 0; i < SIZE + 2; i++){
-    move(0 , i); //Moves mouse along top border
-    addch('-'); //Adds - to top row for top border
+    move(0 , i);
+    addch('-'); //Creates top border
     
-    move(SIZE + 1, i); //Moves mouse along bottom border
-    addch('-'); //Adds - to create bottom border
+    move(SIZE + 1, i); 
+    addch('-'); //Creates bottom border
 
-    move(i, 0); //Moves mouse on left side border
-    addch('|'); //Creates left border with |
+    move(i, 0); 
+    addch('|'); //Creates left border
     
-    move(i, SIZE + 1); //Moves mouse on right side border
-    addch('|'); //Creates right border with |
+    move(i, SIZE + 1); 
+    addch('|'); //Creates right border
 
 
-
+//Adding snake Head
 move(snakeY[0] + 1, snakeX[0] + 1);
 addch('O');
 
+//Adding snake body
 for (int i = 1; i < length; i++){
 move(snakeY[i] + 1, snakeX[i] + 1);
 addch('o'); //Creates body segment
 
-
+//Adding apple
 move(appleY + 1, appleX + 1); //Moves mouse to apple
 addch('*'); //Creates apple character *
 }
 
+move (SIZE +2, 0); //Sets terminal curser below game
 refresh();
 
 }
 
+int main(void){
+    initscr();
+    gameSetup();
+    getch();
+    Board();
+    endwin();
 
+    return 0;
+}
+
+
+
+
+
+
+
+    
 
