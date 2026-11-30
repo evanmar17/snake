@@ -127,7 +127,7 @@ if(headX < 0 || headX >= SIZE || headY < 0|| headY >= SIZE){
 }
 
 //Makes it so each body segment will follow head movement
-for (int i = length - 1; 1 > 0; i--){
+for (int i = length - 1; i > 0; i--){
     snakeX[i] = snakeX[i - 1];
     snakeY[i] = snakeY[i - 1];
 }
