@@ -97,14 +97,45 @@ refresh();
 int main(void){
     initscr();
     gameSetup();
-    getch();
     Board();
+    getch();
     endwin();
 
     return 0;
 }
 
+//Movement section
+void Movement(void){
+    int headX = snakeX[0];
+    int headY = snakeY[0];
 
+//SNAKE MOVEMENT
+if(direction == LEFT){
+    headX--;
+}else if(direction == RIGHT){
+    headX++;
+}else if( direction == UP){
+    headY--;
+}else if( direction == DOWN){
+    headY++;
+}
+
+//Game ending if snake hits wall
+if(headX < 0 || headX >= SIZE || headY < 0|| headY >= SIZE){
+    gameOver = 1;
+    return;
+}
+
+//Makes it so each body segment will follow head movement
+for (int i = length - 1; 1 > 0; i--){
+    snakeX[i] = snakeX[i - 1];
+    snakeY[i] = snakeY[i - 1];
+}
+
+snakeX[0] = headX;
+snakeY[0] = headY;
+
+}
 
 
 
