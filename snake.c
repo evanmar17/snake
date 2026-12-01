@@ -135,11 +135,27 @@ for (int i = length - 1; i > 0; i--){
 snakeX[0] = headX;
 snakeY[0] = headY;
 
+if (length == WIN_LENGTH) {
+    won = 1;
+} else if (eating ==1) {
+    appleGen();
+}
 }
 
+// Start of curses, reading controls and running the game
+int main(void) {
+    initscr();
+    cbreak();
+    timeout(0);
 
+    gameSetup();
+    Board();
 
+    while (gameOver == 0 && won == 0){
+        napms(SPEED);
 
+        int key = getch();
+//WASD Keyboard keys as the movement
 
     
 
