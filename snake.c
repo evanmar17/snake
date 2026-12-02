@@ -156,6 +156,36 @@ int main(void) {
 
         int key = getch();
 //WASD Keyboard keys as the movement
+if((key == 'w' || key == 'W') && direction != DOWN){
+    direction = UP;
+}
+else if ((key == 'a' || key == 'A') && direction != RIGHT) {
+    direction = LEFT;
+}
+else if ((key == 's' || key == 'S') && direction != UP) {
+        direction = DOWN;
+}
+else if ((key == 'd' || key == 'D') && direction != LEFT) {
+        direction = RIGHT;
+}
+
+    Movement();
+    Board();
+}
+
+endwin(); 
+
+if (won == 1) {
+    printf("You win!\n");
+}
+else {
+    printf("Game over!\n");
+}
+
+return 0;
+
+}
+
 
     
 
