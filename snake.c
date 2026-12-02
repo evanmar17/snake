@@ -85,14 +85,23 @@ move(snakeY[i] + 1, snakeX[i] + 1);
 addch('o'); 
 }
 //Adding apple
-move(appleY + 1, appleX + 1); //Moves mouse to apple
-addch('*'); //Creates apple character *
+//Adding snake body
+for (int i = 1; i < length; i++){
+    move(snakeY[i] + 1, snakeX[i] + 1);
+    addch('o');
 }
 
-move (SIZE +2, 0); //Sets terminal curser below game
+//Adding apple
+move(appleY + 1, appleX + 1);
+addch('*');
+
+move(SIZE + 2, 0);
 refresh();
 
 }
+
+//Movement section
+void Movement(void){
 
 //Movement section
 void Movement(void){
