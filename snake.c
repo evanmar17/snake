@@ -109,14 +109,14 @@ if(direction == LEFT){
     headY++;
 }
 
-//Game ending if snake hits wall
+//Game ends if snake hits wall (Raza)
 if(headX < 0 || headX >= SIZE || headY < 0|| headY >= SIZE){
     gameOver = 1;
     return;
 }
     int eating = (headX == appleX && headY == appleY);
 
-//Check if snake hits its own body
+//Check if snake hits its own body (Raza)
 for (int i = 0; i < length - 1; i++){
     if (headX == snakeX[i] && headY == snakeY[i]){
         gameOver = 1;
@@ -124,13 +124,13 @@ for (int i = 0; i < length - 1; i++){
     }
 }
 
-//Grow snake after eating apple
+//Grow snake after eating apple (Raza)
 if (eating == 1){
     length++;
     score++;
 }
 
-//Makes it so each body segment will follow head movement
+//Makes it so each body segment will follow head movement (Raza)
 for (int i = length - 1; i > 0; i--){
     snakeX[i] = snakeX[i - 1];
     snakeY[i] = snakeY[i - 1];
@@ -146,7 +146,7 @@ if (length == WIN_LENGTH) {
 }
 }
 
-// Start of curses, reading controls and running the game
+// Start of curses, reading controls and running the game (Raza)
 int main(void) {
     initscr();
     cbreak();
@@ -159,7 +159,7 @@ int main(void) {
         napms(SPEED);
 
         int key = getch();
-//WASD Keyboard keys as the movement
+//WASD Keyboard keys as the movement (Raza)
 if((key == 'w' || key == 'W') && direction != DOWN){
     direction = UP;
 }
@@ -172,13 +172,16 @@ else if ((key == 's' || key == 'S') && direction != UP) {
 else if ((key == 'd' || key == 'D') && direction != LEFT) {
         direction = RIGHT;
 }
-
+//Snake Positon Updates(Raza)
     Movement();
+//Redrawing of the board after the snake is moving (Raza)
     Board();
 }
 
+//CLoses Cursers and restores terminal(Raza)    
 endwin(); 
 
+//Display Results(Raza)    
 if (won == 1) {
     printf("You win!\n");
 }
