@@ -73,7 +73,7 @@ for (int i = 0; i < SIZE + 2; i++){
     
     move(i, SIZE + 1); 
     addch('|'); //Creates right border
-
+}
 
 //Adding snake Head
 move(snakeY[0] + 1, snakeX[0] + 1);
@@ -82,8 +82,8 @@ addch('O');
 //Adding snake body
 for (int i = 1; i < length; i++){
 move(snakeY[i] + 1, snakeX[i] + 1);
-addch('o'); //Creates body segment
-
+addch('o'); 
+}
 //Adding apple
 move(appleY + 1, appleX + 1); //Moves mouse to apple
 addch('*'); //Creates apple character *
@@ -92,16 +92,6 @@ addch('*'); //Creates apple character *
 move (SIZE +2, 0); //Sets terminal curser below game
 refresh();
 
-}
-
-int main(void){
-    initscr();
-    gameSetup();
-    Board();
-    getch();
-    endwin();
-
-    return 0;
 }
 
 //Movement section
@@ -124,6 +114,21 @@ if(direction == LEFT){
 if(headX < 0 || headX >= SIZE || headY < 0|| headY >= SIZE){
     gameOver = 1;
     return;
+}
+    int eating = (headX == appleX && headY == appleY);
+
+//Check if snake hits its own body
+for (int i = 0; i < length - 1; i++){
+    if (headX == snakeX[i] && headY == snakeY[i]){
+        gameOver = 1;
+        return;
+    }
+}
+
+//Grow snake after eating apple
+if (eating == 1){
+    length++;
+    score++;
 }
 
 //Makes it so each body segment will follow head movement
