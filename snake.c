@@ -3,110 +3,116 @@
 #include <stdlib.h>
 #include <time.h>
 
-#define SIZE 20
-#define WIN_LENGTH 40
-#define SPEED 170 
+//Game settings
+#define SIZE 22 //Rows and columns that are made with border
+#define WIN_LENGTH 44 //Win amount to win 
+#define SPEED 170 //Speed our snake is set at in ms
 
-int snakeX[400], snakeY[400];
-int length, direction, appleX, appleY;
-int score, gameOver, won;
-
-//Checks if square contains the snake
-int onSnake(int x, int y) {
-    for(int i = 0; i < length; i++){
-        if(snakeX[i]== x && snakeY[i]==y)
-        return 1;
-    }
-    return 0;
-}
-
-
-//Random apple gen
-void appleGen(void){
-    appleX = rand() % SIZE; //Picks random column
-    appleY = rand() % SIZE; //Picks random row
-
-while (onSnake(appleX, appleY) == 1){
-appleX = rand() % SIZE; //Trys rand column 
-appleY = rand() % SIZE; //Trys rand row
- }
-
-}
-
-//Game general setup for movement
+//Movement directions mapping
 #define LEFT 0 
 #define RIGHT 1
 #define UP 2
 #define DOWN 3
 
-void gameSetup(void){ //Creating start points for game
-    length = 3; //start length = 3
-    direction = RIGHT; //direction starts at right
-    score = 0; //score starts at 0
-    gameOver = 0; 
-    won = 0;
+int snakeX[WIN_LENGTH], snakeY[WIN_LENGTH]; //Column x and row y
+int length; //Current segment count including head
+int direction; //Direction snake is moving
+int appleX; //Apples column
+int appleY;//Apples row
+int score; //Current number of apples eaten
+int gameOver; //When snake collides gameOver = 1
+ int won; //Gets set to 1 when snake wins
 
-for (int i = 0; i < length; i++){ //For loop for the body of snake
-snakeX[i] = SIZE / 2 - i; //Segment gets placed on left
-snakeY[i] = SIZE / 2; //All segments are together
-}
-appleGen(); //Apple gets placed after snake gets initialized 
+//If snake is in square (x,y) it gets set 1 otherwise returns 0 if nothing is in it (Evan)
+int onSnake(int x, int y) {
+    for (int i = 0; i < length; i++) {//Checks length of snake
+        if (snakeX[i] == x && snakeY[i] == y) {// If this matches it means the snake occupies the row and column
+            return 1;
+        }
+    }
 
-
-}
-
-//Adding the border
-void Board(void){
-    clear();
-
-
-//Creating the boarder
-for (int i = 0; i < SIZE + 2; i++){
-    move(0 , i);
-    addch('-'); //Creates top border
-    
-    move(SIZE + 1, i); 
-    addch('-'); //Creates bottom border
-
-    move(i, 0); 
-    addch('|'); //Creates left border
-    
-    move(i, SIZE + 1); 
-    addch('|'); //Creates right border
+    return 0;
 }
 
-//Adding snake Head
+//Adds a random apple gen(Evan)
+void appleGen(void) {
+    appleX = rand() % SIZE; //Picks rand column
+    appleY = rand() % SIZE; //Picks rand row
+
+    while (onSnake(appleX, appleY) == 1) { //If snake is in row and column it will keep trying new sections to place
+        appleX = rand() % SIZE;
+        appleY = rand() % SIZE;
+    }
+}
+
+//Start criteria for game (Evan)
+void gameSetup(void) {
+    length = 3; //Snake starts at 3 length
+    direction = RIGHT; //Direction is set to start going right
+    score = 0; //Score set to 0 since no apples eaten yet
+    gameOver = 0; //Snake has not failed yet
+    won = 0; //Set to zero until it hits criteria to win
+
+    //Head and body start positions SIZE = 22
+    for (int i = 0; i < length; i++) {
+        snakeX[i] = SIZE / 2 - i; //Column 11 start and body gets placed on left side column per length piece 
+        snakeY[i] = SIZE / 2; //All 3 length pieces start on row 11
+    }
+
+    appleGen(); //Apple spawns when game starts
+}
+
+//Board settings for terminal (Evan)
+void Board(void) {
+    clear(); //Wipes old board when program restarts
+
+    // Draw all sides of border
+    for (int i = 0; i < SIZE + 2; i++) { //22 rows and columns in total
+        move(0, i); //Column i on top
+        addch('-'); //Places - on top row to make border
+
+        move(SIZE + 1, i); //Column i bottom row
+        addch('-'); //Same format and places - on bottom to create border
+
+        move(i, 0); //Leftmost column of i
+        addch('|'); //Goes down to bottom and places | for left border
+
+        move(i, SIZE + 1);//Rightmost column i
+        addch('|');// Same thing as leftmost but for right border
+    }
+
+//Draws snake head with a O at 0, and adds 1 to skip the top border
 move(snakeY[0] + 1, snakeX[0] + 1);
 addch('O');
 
-//Adding snake body
+//Starts at 1 to place body since 0 is the head start point
 for (int i = 1; i < length; i++){
-move(snakeY[i] + 1, snakeX[i] + 1);
-addch('o'); 
+move(snakeY[i] + 1, snakeX[i] + 1); //Goes to body part row and column
+addch('o'); //Adds a o for body part
 }
 //Adding apple
-move(appleY + 1, appleX + 1);
-addch('*');
+move(appleY + 1, appleX + 1);//Goes to apple row and column
+addch('*'); //Places a * to make our "Apple"
 
-move(SIZE + 2, 0);
-refresh();
+move(SIZE + 2, 0); //Moves cursor below board 
+refresh(); //Refreshes board 
 
 }
 
-//Movement section
+//Movement(Evan)
 void Movement(void){
-    int headX = snakeX[0];
-    int headY = snakeY[0];
+    int headX = snakeX[0]; //Heads current column
+    int headY = snakeY[0]; //Heads current row
 
-//SNAKE MOVEMENT
+//Snake Movement
 if(direction == LEFT){
-    headX--;
+    headX--; //head moves to left column
 }else if(direction == RIGHT){
-    headX++;
+    headX++; //head moves to right column
 }else if( direction == UP){
-    headY--;
+    headY--; //head moves up row
 }else if( direction == DOWN){
-    headY++;
+    headY++; //head moves to down row
 }
 
 //Game ends if snake hits wall (Raza)
@@ -151,6 +157,7 @@ int main(void) {
     initscr();
     cbreak();
     timeout(0);
+    srand(time(NULL));
 
     gameSetup();
     Board();
@@ -195,4 +202,3 @@ return 0;
 
 
     
-
